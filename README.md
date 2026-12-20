@@ -64,19 +64,22 @@ Publish the contents of `.output/public` as the Pages artifact. For a user/organ
 
 The profile title is Full-stack Developer, with frontend described as the core specialization and backend experience beginning in 2026. The English level is listed as TOEIC 700 with basic-to-working communication. WECONS is identified as freelance work and the HDWEBSOFT website as a company project. Exact HDWEBSOFT website technologies were not provided, so its project does not claim a technology stack.
 
+Set a project's optional `previewUrl` in `data/projects.ts` to show an embedded website in its project cover. ManuOpz, Messio, and HDWEBSOFT use iframe previews; the cover falls back to the project's first image if the frame errors or does not load in time. Add `01.webp` under ManuOpz and Messio for those fallback covers. A website may block embedding with `X-Frame-Options` or CSP; WECONS currently sends `X-Frame-Options: SAMEORIGIN`, so its supplied screenshots remain the cover unless that site's frame policy is changed.
+
 ## Project media
 
 Each project folder has placeholder entries in `data/projects.ts`. Add these files under `public/projects/<slug>/`; image paths, alt text, captions, and video poster paths can be edited in that project's `media` array:
 
-| Folder                           | Add                                                                   |
-| -------------------------------- | --------------------------------------------------------------------- |
-| `public/projects/smart-check/`   | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
-| `public/projects/admin-portal/`  | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
-| `public/projects/manu-opz/`      | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
-| `public/projects/wecons/`        | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
-| `public/projects/hdwebsoft/`     | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
-| `public/projects/amazon-sp-api/` | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
-| `public/projects/messio/`        | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
+| Folder                           | Add                                                                                |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| `public/projects/smart-check/`   | Provided `01.webp`; add `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
+| `public/projects/admin-portal/`  | Provided `01.webp`; add `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
+| `public/projects/manu-opz/`      | Add fallback `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
+| `public/projects/wecons/`        | `01.webp`–`04.webp` (provided screenshots); optional `demo.mp4` and `poster.webp`  |
+| `public/projects/hdwebsoft/`     | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp`              |
+| `public/projects/amazon-sp-api/` | `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp`              |
+| `public/projects/messio/`        | Add fallback `01.webp`, `02.webp`, `03.webp`, `demo.mp4`, optionally `poster.webp` |
 
 Use sanitized/abstract visuals for the confidential Smart Check, Admin Portal, and Amazon SP-API projects. Their cards and details explicitly label visuals as sanitized. Missing images fall back to an abstract visual instead of showing a broken-image icon. Videos are muted by default, have controls, and never autoplay.
+
 # profile-hiu

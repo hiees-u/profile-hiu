@@ -1,12 +1,16 @@
 import type { Project } from '~/types/Project'
 import type { MediaItem } from '~/types/MediaItem'
 
-const projectMedia = (slug: string, title: string): MediaItem[] => [
+const projectMedia = (
+  slug: string,
+  title: string,
+  primaryImage?: Pick<MediaItem, 'alt' | 'caption'>,
+): MediaItem[] => [
   {
     type: 'image' as const,
     src: `/projects/${slug}/01.webp`,
-    alt: `${title} primary interface view`,
-    caption: 'Project overview',
+    alt: primaryImage?.alt ?? `${title} primary interface view`,
+    caption: primaryImage?.caption ?? 'Project overview',
   },
   {
     type: 'image' as const,
@@ -59,7 +63,10 @@ export const projects: Project[] = [
       'Jest',
       'Vue Test Utils',
     ],
-    media: projectMedia('smart-check', 'Smart Check'),
+    media: projectMedia('smart-check', 'Smart Check', {
+      alt: 'Smart Check sign-in screen with username and password fields.',
+      caption: 'Sanitized sign-in screen',
+    }),
     confidential: true,
   },
   {
@@ -77,7 +84,10 @@ export const projects: Project[] = [
       'Company project visuals are sanitized placeholders; no real customer data is shown.',
     ],
     tags: ['Next.js', 'React', 'TypeScript'],
-    media: projectMedia('admin-portal', 'Admin Portal'),
+    media: projectMedia('admin-portal', 'Admin Portal', {
+      alt: 'DCSGOPAY sign-in screen with email, password, and security details.',
+      caption: 'Sanitized sign-in screen',
+    }),
     confidential: true,
   },
   {
@@ -94,8 +104,12 @@ export const projects: Project[] = [
       'Demo login: demo / demo.',
     ],
     tags: ['Nuxt 4', 'Vue 3', 'TypeScript', 'Pinia', 'SSR', 'Nuxt Chart'],
-    media: projectMedia('manu-opz', 'ManuOpz'),
+    media: projectMedia('manu-opz', 'ManuOpz', {
+      alt: 'ManuOpz sign-in page for the manufacturing operations dashboard.',
+      caption: 'ManuOpz sign-in page',
+    }),
     liveUrl: 'https://manu-opz.vercel.app',
+    previewUrl: 'https://manu-opz.vercel.app/',
   },
   {
     slug: 'wecons',
@@ -107,7 +121,32 @@ export const projects: Project[] = [
       'A corporate website for a design and construction company, featuring service pages, project showcases, news, and a construction cost estimator.',
     details: ['Created service pages, project showcases, news, and a construction cost estimator.'],
     tags: ['Nuxt 4', 'Vue 3'],
-    media: projectMedia('wecons', 'WECONS'),
+    media: [
+      {
+        type: 'image',
+        src: '/projects/wecons/01.webp',
+        alt: 'WECONS home page with a hero banner showcasing several architectural projects.',
+        caption: 'Homepage — contemporary architecture project showcase',
+      },
+      {
+        type: 'image',
+        src: '/projects/wecons/02.webp',
+        alt: 'WECONS project page with the headline “Kiến tạo giá trị bền vững” over architectural imagery.',
+        caption: 'Project detail — building sustainable value',
+      },
+      {
+        type: 'image',
+        src: '/projects/wecons/03.webp',
+        alt: 'WECONS service page with a modern villa and the headline “Định hình phạm vi cho công trình của bạn”.',
+        caption: 'Services — defining the scope of a construction project',
+      },
+      {
+        type: 'image',
+        src: '/projects/wecons/04.webp',
+        alt: 'WECONS article page about architecture and construction, featuring a building site at sunset.',
+        caption: 'News and articles — architecture and construction',
+      },
+    ],
     liveUrl: 'https://wecons.vn/',
     linkLabel: 'Live website',
   },
@@ -125,6 +164,7 @@ export const projects: Project[] = [
     tags: [],
     media: projectMedia('hdwebsoft', 'HDWEBSOFT'),
     liveUrl: 'https://www.hdwebsoft.com/',
+    previewUrl: 'https://www.hdwebsoft.com/',
     linkLabel: 'Live website',
   },
   {
@@ -189,8 +229,13 @@ export const projects: Project[] = [
       'Google OAuth',
       'Swagger',
     ],
-    media: projectMedia('messio', 'Messio'),
+    media: projectMedia('messio', 'Messio', {
+      alt: 'Messio API documentation showing authentication and messaging endpoints.',
+      caption: 'Messio API documentation',
+    }),
     liveUrl: 'https://messio-api.onrender.com/api',
+    previewUrl: 'https://messio-api.onrender.com/api',
+    previewTimeoutMs: 60000,
     linkLabel: 'API documentation',
   },
 ]
