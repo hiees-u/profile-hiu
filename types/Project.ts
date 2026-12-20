@@ -16,5 +16,7 @@ export interface Project {
   media: MediaItem[]
   confidential?: boolean
   liveUrl?: string
+  previewUrl?: string
+  previewTimeoutMs?: number
   linkLabel?: string
 }

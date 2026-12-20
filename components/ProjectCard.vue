@@ -2,11 +2,13 @@
 import type { Project } from '~/types/Project'
 import { withBase } from '~/utils/withBase'
 
-defineProps<{ project: Project; featured?: boolean }>()
+const props = defineProps<{ project: Project; featured?: boolean }>()
 defineEmits<{ select: [project: Project] }>()
 const coverFailed = ref(false)
 const coverLoaded = ref(false)
-const coverMedia = ref<HTMLImageElement | HTMLVideoElement | null>(null)
+const previewFailed = ref(false)
+const coverMedia = ref<HTMLIFrameElement | HTMLImageElement | HTMLVideoElement | null>(null)
+let previewTimeout: number | undefined
 const runtimeConfig = useRuntimeConfig()
 const assetUrl = (path: string) => withBase(path, runtimeConfig.app.baseURL)
 const projectClassification = (project: Project) =>
@@ -16,6 +18,12 @@ const projectClassification = (project: Project) =>
   ].join(' · ')
 
 onMounted(() => {
+  if (coverMedia.value instanceof HTMLIFrameElement) {
+    previewTimeout = window.setTimeout(() => {
+      if (!coverLoaded.value) previewFailed.value = true
+    }, props.project.previewTimeoutMs ?? 10000)
+  }
+
   const media = coverMedia.value
   if (media instanceof HTMLImageElement && media.complete) {
     coverLoaded.value = media.naturalWidth > 0
@@ -25,6 +33,20 @@ onMounted(() => {
     coverFailed.value = !coverLoaded.value && media.error !== null
   }
 })
+
+onBeforeUnmount(() => {
+  if (previewTimeout !== undefined) window.clearTimeout(previewTimeout)
+})
+
+function onPreviewLoad() {
+  coverLoaded.value = true
+  if (previewTimeout !== undefined) window.clearTimeout(previewTimeout)
+}
+
+function onPreviewError() {
+  previewFailed.value = true
+  if (previewTimeout !== undefined) window.clearTimeout(previewTimeout)
+}
 </script>
 
 <template>
@@ -41,7 +63,7 @@ onMounted(() => {
         @click="$emit('select', project)"
       >
         <div
-          v-if="coverFailed || !project.media[0]"
+          v-if="coverFailed || (!project.media[0] && (!project.previewUrl || previewFailed))"
           class="project-cover project-cover--placeholder"
           aria-hidden="true"
         >
@@ -53,18 +75,41 @@ onMounted(() => {
             </span>
           </div>
         </div>
-        <div v-else class="project-cover" :class="{ 'project-cover--loading': !coverLoaded }">
+        <div
+          v-else
+          class="project-cover"
+          :class="{ 'project-cover--loading': !coverLoaded && !coverFailed }"
+        >
           <template v-if="!coverLoaded">
             <div class="cover-placeholder" aria-hidden="true">
               <span class="cover-placeholder-index">VISUAL STUDY / 01</span>
               <strong>{{ project.title }}</strong>
               <span class="cover-placeholder-note">
-                {{ project.confidential ? 'SANITIZED VISUALS' : 'ADD PROJECT MEDIA' }}
+                {{
+                  project.confidential
+                    ? 'SANITIZED VISUALS'
+                    : project.previewUrl && !previewFailed
+                      ? 'LOADING WEBSITE'
+                      : 'LOADING PREVIEW'
+                }}
               </span>
             </div>
           </template>
+          <iframe
+            v-if="project.previewUrl && !previewFailed"
+            ref="coverMedia"
+            :src="project.previewUrl"
+            :title="`${project.title} website preview`"
+            loading="eager"
+            sandbox="allow-scripts allow-same-origin allow-forms"
+            referrerpolicy="no-referrer"
+            tabindex="-1"
+            aria-hidden="true"
+            @load="onPreviewLoad"
+            @error="onPreviewError"
+          ></iframe>
           <img
-            v-if="project.media[0].type === 'image'"
+            v-else-if="project.media[0]?.type === 'image'"
             ref="coverMedia"
             :src="assetUrl(project.media[0].src)"
             :alt="
@@ -80,7 +125,7 @@ onMounted(() => {
             @error="coverFailed = true"
           />
           <video
-            v-else
+            v-else-if="project.media[0]"
             ref="coverMedia"
             :src="assetUrl(project.media[0].src)"
             :poster="project.media[0].poster ? assetUrl(project.media[0].poster) : undefined"
