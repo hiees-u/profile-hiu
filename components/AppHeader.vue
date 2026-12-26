@@ -11,6 +11,8 @@ const links = [
 const { activeSection } = useScrollSpy(['home', ...links.map((link) => link.id)])
 const menuOpen = ref(false)
 const menuElement = ref<HTMLElement | null>(null)
+const runtimeConfig = useRuntimeConfig()
+const logoUrl = `${runtimeConfig.app.baseURL}logo-hiu-portfolio.png`
 
 function closeMenu() {
   menuOpen.value = false
@@ -45,7 +47,7 @@ watch(menuOpen, async (open) => {
   <header class="site-header">
     <div class="site-container header-inner">
       <a class="brand" href="#home" aria-label="Nguyen Minh Hieu — home" @click="closeMenu">
-        <span class="brand-index">NMH</span>
+        <img class="brand-logo" :src="logoUrl" alt="" width="36" height="36" />
         <span class="brand-name">NGUYEN MINH HIEU <small>FULL-STACK DEVELOPER</small></span>
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">

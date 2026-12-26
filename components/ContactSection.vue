@@ -31,8 +31,8 @@ function submitContact() {
           <p class="eyebrow"><span class="eyebrow-index">06</span> CONTACT</p>
           <h2 class="section-title">Let's make it<br />work well<span>.</span></h2>
           <p>
-            I'm open to frontend roles in FinTech and banking, frontend-oriented full-stack work,
-            and Figma-to-HTML/SCSS markup roles for Japanese clients.
+            I'm looking for a Full-stack Developer position where I can contribute across modern
+            frontend interfaces and reliable backend services.
           </p>
           <a class="contact-email" :href="`mailto:${emailAddress}`"
             ><span class="contact-email-label">EMAIL</span>{{ emailAddress }} <span>↗</span></a
@@ -47,7 +47,7 @@ function submitContact() {
             <a href="https://www.linkedin.com/in/hiu18/" target="_blank" rel="noopener noreferrer"
               >LinkedIn <span>↗</span></a
             >
-            <a href="tel:+84393370172">039 3370 172</a>
+            <a href="tel:+84393370172">039 337 0172</a>
           </div>
         </div>
         <form class="contact-form" data-reveal @submit.prevent="submitContact">

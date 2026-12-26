@@ -59,10 +59,10 @@ Publish the contents of `.output/public` as the Pages artifact. For a user/organ
 - `data/skills.ts`: frontend, state/API, backend, testing/tool, and AI-assisted skill groups.
 - `data/experience.ts`: separate frontend and backend periods and their attributed achievements.
 - `components/AboutSection.vue`: about copy, education, and language.
-- `components/HeroSection.vue`: hero copy and CV URL (`#` until you add one).
+- `components/HeroSection.vue`: hero copy and the Full-stack/Backend CV download menu.
 - `nuxt.config.ts`: site title, contact email, fonts, and static base URL.
 
-The profile title is Full-stack Developer, with frontend described as the core specialization and backend experience beginning in 2026. The English level is listed as TOEIC 700 with basic-to-working communication. WECONS is identified as freelance work and the HDWEBSOFT website as a company project. Exact HDWEBSOFT website technologies were not provided, so its project does not claim a technology stack.
+The profile title is Full-stack Developer, with frontend and backend experience presented across Vue/React and Node/NestJS/Hapi.js. The English level is listed as TOEIC 700 with basic-to-working communication. WECONS is identified as freelance work and the HDWEBSOFT website as a company project. Exact HDWEBSOFT website technologies were not provided, so its project does not claim an unsupported technology stack.
 
 Set a project's optional `previewUrl` in `data/projects.ts` to show an embedded website in its project cover. ManuOpz, Messio, and HDWEBSOFT use iframe previews; the cover falls back to the project's first image if the frame errors or does not load in time. Add `01.webp` under ManuOpz and Messio for those fallback covers. A website may block embedding with `X-Frame-Options` or CSP; WECONS currently sends `X-Frame-Options: SAMEORIGIN`, so its supplied screenshots remain the cover unless that site's frame policy is changed.
 

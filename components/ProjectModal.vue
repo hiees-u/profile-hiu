@@ -116,9 +116,38 @@ onBeforeUnmount(() => {
           <aside class="modal-aside">
             <p class="eyebrow">MY ROLE</p>
             <h3>{{ project.role }}</h3>
+            <p class="project-period-detail">
+              <span>Period</span>
+              {{ project.period ?? 'Not provided' }}
+            </p>
             <ul class="project-detail-list">
               <li v-for="detail in project.details" :key="detail">{{ detail }}</li>
             </ul>
+            <template v-if="project.problemSolutionResult?.length">
+              <p class="eyebrow modal-detail-title">Problem — Solution — Result</p>
+              <div
+                v-for="item in project.problemSolutionResult"
+                :key="item.problem"
+                class="project-case-study"
+              >
+                <p><strong>Problem</strong>{{ item.problem }}</p>
+                <p><strong>Solution</strong>{{ item.solution }}</p>
+                <p><strong>Result</strong>{{ item.result }}</p>
+              </div>
+            </template>
+            <template v-if="project.architecture?.length">
+              <p class="eyebrow modal-detail-title">Architecture</p>
+              <div class="project-architecture" aria-label="Simple architecture diagram">
+                <span
+                  v-for="(layer, index) in project.architecture"
+                  :key="layer"
+                  class="architecture-layer"
+                >
+                  {{ layer }}
+                  <span v-if="index < project.architecture!.length - 1" aria-hidden="true">↓</span>
+                </span>
+              </div>
+            </template>
             <p v-if="project.tags.length" class="eyebrow modal-tech-title">PROJECT TAGS</p>
             <div v-if="project.tags.length" class="tag-list">
               <BaseTag v-for="tag in project.tags" :key="tag" :label="tag" />

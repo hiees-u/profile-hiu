@@ -15,7 +15,7 @@ const email = config.portfolio.email
         <h1>Nguyen Minh<br />Hieu<span class="hero-period" aria-hidden="true">.</span></h1>
         <p class="hero-role">Full-stack Developer</p>
         <p class="hero-description">
-          I turn complex product work into clear, responsive interfaces.
+          I build balanced web products across Vue, React, Node.js, and NestJS.
         </p>
         <div class="hero-actions">
           <BaseButton href="#projects">View projects <span aria-hidden="true">↘</span></BaseButton>
@@ -23,14 +23,30 @@ const email = config.portfolio.email
             Contact me <span aria-hidden="true">↗</span>
           </BaseButton>
         </div>
-        <a class="cv-link" href="#" aria-label="Download CV (add your CV URL)">
-          Download CV <span aria-hidden="true">↓</span>
-        </a>
+        <details class="cv-menu">
+          <summary aria-label="Choose a CV to download">
+            Download CV <span aria-hidden="true">↓</span>
+          </summary>
+          <div class="cv-menu-options" role="group" aria-label="CV formats">
+            <a
+              href="https://drive.google.com/uc?export=download&id=1bMt8_f69j4GiEoXh_aftnWqg_M6HmZPZ"
+              download
+            >
+              Full-stack CV
+            </a>
+            <a
+              href="https://drive.google.com/uc?export=download&id=1TkR1le9SaxVLYwKnZrDXKCtWftqKmAdZ"
+              download
+            >
+              Backend CV
+            </a>
+          </div>
+        </details>
       </div>
       <aside class="hero-rail" data-reveal aria-label="Professional focus">
         <div class="hero-rail-item">
           <span class="rail-label">FOCUS</span>
-          <p>FinTech<br />Banking<br />Web markup<br />Full-stack systems</p>
+          <p>FinTech<br />Banking<br />Frontend<br />Backend systems</p>
         </div>
         <div class="hero-rail-item">
           <span class="rail-label">STACK</span>
@@ -42,7 +58,7 @@ const email = config.portfolio.email
         </div>
         <div class="hero-rail-item">
           <span class="rail-label">EXPERIENCE</span>
-          <p>Frontend · Feb 2025 – Apr 2026<br />Backend · 2026 – Present</p>
+          <p>Frontend · Feb 2025 – Jun 2026<br />Backend · 2026 – Present</p>
         </div>
         <a class="scroll-cue" href="#projects"><span>SCROLL TO SELECTED WORK</span><b>↓</b></a>
       </aside>

@@ -12,6 +12,12 @@ export interface Project {
   role: string
   description: string
   details: string[]
+  problemSolutionResult?: {
+    problem: string
+    solution: string
+    result: string
+  }[]
+  architecture?: string[]
   tags: string[]
   media: MediaItem[]
   confidential?: boolean

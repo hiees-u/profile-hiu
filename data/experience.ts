@@ -4,7 +4,7 @@ export const experience: Experience[] = [
   {
     company: 'HDWEBSOFT',
     role: 'Frontend Developer',
-    period: 'Feb 2025 – Apr 2026',
+    period: 'Feb 2025 – Jun 2026',
     summary: 'Frontend delivery for production FinTech and transaction-compliance applications.',
     metrics: [
       { value: '30+', label: 'production screens delivered' },

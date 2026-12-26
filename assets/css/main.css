@@ -157,6 +157,14 @@ video {
   letter-spacing: -0.07em;
 }
 
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
 .brand-name {
   display: grid;
   gap: 1px;
@@ -413,6 +421,65 @@ video {
 .cv-link:hover {
   border-color: var(--ink);
   color: var(--ink);
+}
+
+.cv-menu {
+  position: relative;
+  width: fit-content;
+  margin-top: 20px;
+}
+
+.cv-menu summary {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  list-style: none;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.cv-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-menu summary:hover,
+.cv-menu[open] summary {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.cv-menu-options {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 210px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(23 24 23 / 12%);
+}
+
+.cv-menu-options a {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 14px;
+  font-size: 12px;
+}
+
+.cv-menu-options a:last-child {
+  border-bottom: 0;
+}
+
+.cv-menu-options a:hover,
+.cv-menu-options a:focus-visible {
+  background: var(--lime);
+  color: #171817;
 }
 
 .hero-rail {
@@ -1384,7 +1451,7 @@ video {
   position: relative;
   width: min(1120px, 100%);
   max-height: min(92vh, 960px);
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid #45463f;
   background: var(--paper);
   color: var(--ink);
@@ -1411,10 +1478,15 @@ video {
 .modal-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.7fr);
+  height: min(92vh, 960px);
 }
 
 .modal-main {
+  display: flex;
   min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
   padding: clamp(24px, 4vw, 48px);
 }
 
@@ -1545,7 +1617,7 @@ video {
 
 .gallery-thumbnails {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -1594,9 +1666,12 @@ video {
 }
 
 .modal-aside {
+  min-height: 0;
+  overflow-y: auto;
   border-left: 1px solid var(--line);
   background: var(--surface);
   padding: 52px 26px 30px;
+  scrollbar-gutter: stable;
 }
 
 .modal-aside > .eyebrow {
@@ -1608,6 +1683,22 @@ video {
   font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.05em;
+}
+
+.project-period-detail {
+  display: grid;
+  gap: 4px;
+  margin: -12px 0 20px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.project-period-detail span {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .project-detail-list {
@@ -1625,6 +1716,63 @@ video {
 
 .modal-tech-title {
   margin-top: 30px;
+}
+
+.modal-detail-title {
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.project-case-study {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.project-case-study p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.project-case-study strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-architecture {
+  display: grid;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.architecture-layer {
+  display: grid;
+  justify-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.architecture-layer:last-child {
+  border-bottom: 0;
+}
+
+.architecture-layer > span {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 11px;
 }
 
 .modal-aside .base-tag {
@@ -2150,13 +2298,17 @@ video {
 
   .project-modal {
     max-height: 96vh;
+    overflow-y: auto;
   }
 
   .modal-layout {
     grid-template-columns: 1fr;
+    height: auto;
   }
 
   .modal-main {
+    justify-content: flex-start;
+    overflow: visible;
     padding: 24px 14px 20px;
   }
 
@@ -2167,6 +2319,7 @@ video {
   .modal-aside {
     border-top: 1px solid var(--line);
     border-left: 0;
+    overflow: visible;
     padding: 24px 18px;
   }
 }
