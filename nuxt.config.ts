@@ -15,7 +15,8 @@ export default defineNuxtConfig({
       ],
       title: 'Nguyen Minh Hieu — Full-stack Developer',
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' },
+        { rel: 'icon', type: 'image/png', href: '/logo-hiu-portfolio.png' },
+        { rel: 'apple-touch-icon', href: '/logo-hiu-portfolio.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {

@@ -5,7 +5,7 @@ import { useReveal } from '~/composables/useReveal'
 useReveal()
 
 const description =
-  'Nguyen Minh Hieu is a full-stack developer with a frontend specialization in Ho Chi Minh City, building production applications with Vue, Nuxt, React, and Node.js.'
+  'Nguyen Minh Hieu is a Full-stack Developer in Ho Chi Minh City with nearly two years of experience building web applications with Vue, Nuxt, React, Node.js, NestJS, and Hapi.js.'
 
 useSeoMeta({
   title: 'Nguyen Minh Hieu — Full-stack Developer',
@@ -14,9 +14,13 @@ useSeoMeta({
   ogDescription: description,
   ogType: 'website',
   ogLocale: 'en_US',
+  ogImage: '/logo-hiu-portfolio.png',
+  ogImageAlt: 'Nguyen Minh Hieu — Full-stack Developer',
   twitterCard: 'summary_large_image',
   twitterTitle: 'Nguyen Minh Hieu — Full-stack Developer',
   twitterDescription: description,
+  twitterImage: '/logo-hiu-portfolio.png',
+  twitterImageAlt: 'Nguyen Minh Hieu — Full-stack Developer',
 })
 
 useHead({

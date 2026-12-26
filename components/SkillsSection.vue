@@ -10,7 +10,7 @@ import { skillGroups } from '~/data/skills'
           <p class="eyebrow"><span class="eyebrow-index">03</span> TOOLKIT</p>
           <h2 class="section-title">A considered<br />stack.</h2>
         </div>
-        <p class="section-intro">Technologies I use to shape and ship production interfaces.</p>
+        <p class="section-intro">Technologies I use to build frontend experiences and backend services.</p>
       </div>
       <div class="skills-grid">
         <article

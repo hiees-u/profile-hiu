@@ -8,15 +8,13 @@
       </div>
       <div class="about-grid">
         <p class="about-lede" data-reveal>
-          I'm a full-stack developer with nearly two years of professional experience delivering
-          production applications, with frontend as my core specialization and backend development
-          since 2026.
+          I'm a Full-stack Developer with nearly two years of professional experience building
+          production web applications across frontend and backend.
         </p>
         <div class="about-copy" data-reveal>
           <p>
-            Frontend is my core specialization: I build responsive Vue, Nuxt, and React interfaces,
-            reusable components, API integrations, and performance improvements, including Vue 2 to
-            Vue 3 migrations.
+            On the frontend, I build Vue, Nuxt, and React interfaces with reusable components,
+            TypeScript, API integrations, responsive workflows, and Vue 2 to Vue 3 migrations.
           </p>
           <p>
             I also have practical backend experience with Node.js, Hapi.js, NestJS, Redis, BullMQ,

@@ -2,25 +2,25 @@ You are a senior frontend developer and UI designer. Build a personal portfolio 
 
 ## 1. About me
 - Name: [Nguyễn Minh Hiếu]
-- Role: Frontend Developer, based in Ho Chi Minh City, Vietnam
+- Role: Full-stack Developer, based in Ho Chi Minh City, Vietnam
 - Experience: nearly 2 years (since Feb 2025) at HDWEBSOFT, building production web apps in FinTech and transaction-compliance domains
 - Core stack: Vue.js 2/3 (Composition API), Nuxt.js, TypeScript, JavaScript, React, Next.js, HTML5, CSS3, SASS, Tailwind CSS, Bootstrap, Pinia, RESTful API, WebSocket, Jest, Vue Test Utils, Git, GitLab, GitHub, Vite, Webpack
 - I also use AI coding assistants daily for scaffolding, refactoring, debugging, unit tests and documentation, and always review generated code.
 - Education: Software Technology, Ho Chi Minh City University of Industry and Trade (Sep 2021 – Dec 2024)
 - Languages: Vietnamese (native), English ([level])
-- Contact: [nguyenminhhieuuuu.18@gmail.com], [039 3370 172], GitHub [https://github.com/hiees-u], LinkedIn [https://www.linkedin.com/in/hiu18/]
-- Goal of this site: show recruiters that I can implement clean, responsive, detail-oriented interfaces and build real applications. I am applying for frontend roles in FinTech/banking and for web markup roles (Figma to HTML/SCSS) for Japanese clients.
+- Contact: [nguyenminhhieuuuu.18@gmail.com], [039 337 0172], GitHub [https://github.com/hiees-u], LinkedIn [https://www.linkedin.com/in/hiu18/]
+- Goal of this site: show recruiters that I can implement clean, responsive frontend interfaces and build reliable backend services. I am applying for Full-stack Developer roles.
 
 ## 2. Content to include
 Use ONLY the facts below. Do not invent numbers, clients, awards or testimonials.
 
-Hero: my name, title "Frontend Developer", a one-line value statement, and buttons "View projects" and "Contact me" (plus a CV download link: [cv url or #]).
+Hero: my name, title "Full-stack Developer", a one-line value statement, and buttons "View projects" and "Contact me", with separate Full-stack and Backend CV downloads.
 
 About: 3 to 4 sentences. Production Vue/Nuxt/React experience, reusable components, API integration, performance optimization, collaboration with BA, Backend, QA, UI/UX and PM via GitLab merge requests and reviews.
 
 Skills: group them as Frontend, State and API, Testing and Tools, AI-assisted development.
 
-Experience (HDWEBSOFT, Frontend Developer, Feb 2025 – Present):
+Experience (HDWEBSOFT, Feb 2025 – Jun 2026 for Frontend; 2026 – Present for Backend):
 - Delivered 30+ production screens across 12 major features, handling requirements, API integration and testing.
 - Key role in the Vue 2 to Vue 3 migration, using the Composition API for new mobile workflows while supporting the legacy desktop app.
 - Reduced redundant API requests by 20% via deduplication, Pinia caching, debounce/throttle and pagination.
